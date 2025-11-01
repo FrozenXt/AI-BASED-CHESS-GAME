@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI Chess - Contact</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <h2>AI Chess</h2>
+
+    <div class="menu" id="menuWrapper">
+      <span class="menu-btn" id="menuBtn" tabindex="0">☰ Menu</span>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="rules.html">Rules</a>
+        <a href="contact.html" class="active">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-content">
+    <h1>Contact Us</h1>
+    <p>Questions or suggestions? Drop a message below.</p>
+
+    <form style="max-width:720px; margin: 18px auto 0;">
+      <div class="form-field"><input type="text" placeholder="Your name" required></div>
+      <div class="form-field"><input type="email" placeholder="Email" required></div>
+      <div class="form-field"><textarea rows="6" placeholder="Message" required></textarea></div>
+      <div style="text-align:center; margin-top:10px;">
+        <button type="submit" class="start-btn">Send Message</button>
+      </div>
+    </form>
+  </main>
+
+  <footer class="footer">Created by Sujal Lamichhane</footer>
+
+  <script>
+    (function () {
+      const menuBtn = document.getElementById('menuBtn');
+      const navLinks = document.getElementById('navLinks');
+      const menuWrapper = document.getElementById('menuWrapper');
+      menuBtn.addEventListener('click', (e) => { e.stopPropagation(); navLinks.classList.toggle('show'); });
+      document.addEventListener('click', (e) => { if (!menuWrapper.contains(e.target)) navLinks.classList.remove('show'); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') navLinks.classList.remove('show'); });
+    })();
+  </script>
+</body>
+</html>

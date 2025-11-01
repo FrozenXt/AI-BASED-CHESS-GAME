@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI Chess - Rules</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <h2>AI Chess</h2>
+
+    <div class="menu" id="menuWrapper">
+      <span class="menu-btn" id="menuBtn" tabindex="0">☰ Menu</span>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="rules.html" class="active">Rules</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-content">
+    <h1>Chess Rules</h1>
+    <p>Basic rules and special moves:</p>
+    <ul style="text-align:left; margin: 10px auto 0; max-width:740px;">
+      <li>Each side starts with 16 pieces. Objective: checkmate the opponent’s king.</li>
+      <li>Pawns move forward 1 (or 2 from starting rank); capture diagonally. En passant applies.</li>
+      <li>Rooks move horizontally/vertically. Bishops move diagonally. Knights move in an L-shape.</li>
+      <li>Queen combines rook and bishop movement. King moves one square; castling is special.</li>
+      <li>Pawn promotion occurs when a pawn reaches the last rank (choose queen/rook/bishop/knight).</li>
+    </ul>
+  </main>
+
+  <footer class="footer">Created by Sujal Lamichhane</footer>
+
+  <script>
+    (function () {
+      const menuBtn = document.getElementById('menuBtn');
+      const navLinks = document.getElementById('navLinks');
+      const menuWrapper = document.getElementById('menuWrapper');
+      menuBtn.addEventListener('click', (e) => { e.stopPropagation(); navLinks.classList.toggle('show'); });
+      document.addEventListener('click', (e) => { if (!menuWrapper.contains(e.target)) navLinks.classList.remove('show'); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') navLinks.classList.remove('show'); });
+    })();
+  </script>
+</body>
+</html>

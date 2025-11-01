@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI Chess - Home</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <h2>AI Chess</h2>
+
+    <div class="menu" id="menuWrapper">
+      <span class="menu-btn" id="menuBtn" tabindex="0">☰ Menu</span>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="index.html" class="active">Home</a>
+        <a href="about.html">About</a>
+        <a href="rules.html">Rules</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main class="hero">
+    <h1>AI Chess Arena</h1>
+    <p>Enter a sleek chess world — play against the AI or a friend. Strategize, practice, and win.</p>
+    <button class="start-btn" onclick="startGame()">Start New Game</button>
+  </main>
+
+  <footer class="footer">Created by Sujal Lamichhane</footer>
+
+  <script>
+    // Menu toggle + outside click close + Esc key close
+    (function () {
+      const menuBtn = document.getElementById('menuBtn');
+      const navLinks = document.getElementById('navLinks');
+      const menuWrapper = document.getElementById('menuWrapper');
+
+      menuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        navLinks.classList.toggle('show');
+      });
+
+      // close when clicking anywhere outside the menu
+      document.addEventListener('click', (e) => {
+        if (!menuWrapper.contains(e.target)) {
+          navLinks.classList.remove('show');
+        }
+      });
+
+      // keyboard support
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') navLinks.classList.remove('show');
+      });
+
+      // prevent accidental close when clicking inside nav
+      navLinks.addEventListener('click', (e) => {
+        // clicking link will navigate; if not, this prevents immediate close
+        // no-op
+      });
+    })();
+
+    function startGame() {
+      window.location.href = "chess_game.html";
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI Chess - About</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <h2>AI Chess</h2>
+
+    <div class="menu" id="menuWrapper">
+      <span class="menu-btn" id="menuBtn" tabindex="0">☰ Menu</span>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html" class="active">About</a>
+        <a href="rules.html">Rules</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-content">
+    <h1>About This Game</h1>
+    <p>This AI Chess Game brings modern AI-driven play to your browser using Minimax with alpha-beta pruning. It’s designed for players who enjoy strategic thinking and a clean interface.</p>
+    <p>Features:</p>
+    <ul style="text-align:left; margin: 10px auto 0; max-width:640px;">
+      <li>Human vs AI and Human vs Human modes</li>
+      <li>Adjustable AI difficulty</li>
+      <li>Clean, responsive design</li>
+      <li>PNG piece artwork (add your own images)</li>
+    </ul>
+  </main>
+
+  <footer class="footer">Created by Sujal Lamichhane</footer>
+
+  <script>
+    // same menu behavior as index
+    (function () {
+      const menuBtn = document.getElementById('menuBtn');
+      const navLinks = document.getElementById('navLinks');
+      const menuWrapper = document.getElementById('menuWrapper');
+      menuBtn.addEventListener('click', (e) => { e.stopPropagation(); navLinks.classList.toggle('show'); });
+      document.addEventListener('click', (e) => { if (!menuWrapper.contains(e.target)) navLinks.classList.remove('show'); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') navLinks.classList.remove('show'); });
+    })();
+  </script>
+</body>
+</html>
